@@ -1,0 +1,21 @@
+{
+  "name": "@paddlepartner/shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types and interfaces for Paddle Partner applications",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["paddlepartner", "types", "typescript"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "files": [
+    "dist"
+  ]
+}
