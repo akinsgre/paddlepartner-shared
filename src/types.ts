@@ -43,9 +43,25 @@ export interface Activity {
   movingTime: number
   waterType?: string | null  // Legacy field
   paddleType?: string | null // New field
-  waterBody?: OSMWaterBody | null
-  sharedWaterBody?: any | null // Legacy: Reference to SharedWaterBody document
-  sharedWaterBodySection?: SharedWaterBodySection | null // NEW: Reference to SharedWaterBodySection (normalized approach)
+  
+  // NEW MODEL (Current backend structure)
+  sharedWaterBody?: {
+    _id: string
+    name?: string
+    type?: string
+    section?: {
+      _id: string
+      name?: string
+    }
+  } | null
+  
+  waterBody?: {
+    level?: string  // Activity-specific water level observation (e.g., "2.5 feet", "Medium")
+  } | null
+  
+  // Legacy fields - kept for backward compatibility
+  sharedWaterBodySection?: SharedWaterBodySection | string | null
+  
   totalElevationGain?: number
   averageSpeed?: number
   maxSpeed?: number
@@ -60,6 +76,7 @@ export interface Activity {
   createdAt?: string
   updatedAt?: string
   stravaData?: StravaData
+  manualEntry?: boolean
 }
 
 export interface ActivityLocation {
